@@ -34,6 +34,7 @@ body {
   font-family: ui-serif, Georgia, "Times New Roman", serif;
   color: var(--ink);
   background-color: var(--paper);
+  overflow-wrap: break-word;
   transition: background-color 0.3s ease, color 0.3s ease;
   /* Crumpled paper: soft light, vignette, and three crossing crease fields */
   background-image:
@@ -179,7 +180,8 @@ body.is-ready .loader {
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: 5rem 1.5rem 3rem;
+  min-height: 100svh;
+  padding: max(4.5rem, calc(env(safe-area-inset-top) + 4rem)) max(1rem, env(safe-area-inset-right)) clamp(1.5rem, 4vw, 3rem) max(1rem, env(safe-area-inset-left));
   opacity: 0;
   transition: opacity 0.6s ease 0.1s;
 }
@@ -221,7 +223,7 @@ body.is-ready .page {
 
 .board__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -233,10 +235,12 @@ body.is-ready .page {
   transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card:hover {
-  transform: translateY(-3px);
-  background: var(--card-hover);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    background: var(--card-hover);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  }
 }
 
 .card__title {
@@ -249,6 +253,30 @@ body.is-ready .page {
   margin: 0;
   color: var(--muted);
   line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .board {
+    border-radius: 14px;
+  }
+
+  .board__head {
+    margin-bottom: 1rem;
+  }
+
+  .board__grid {
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .page {
+    padding-top: max(4.5rem, calc(env(safe-area-inset-top) + 4rem));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

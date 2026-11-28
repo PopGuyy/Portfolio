@@ -23,6 +23,7 @@ Personal portfolio site. Plain HTML + CSS + TypeScript, no framework, no bundler
 - The page is compiled as a plain script (no ES modules) so `file://` keeps working. Keep it that way unless a bundler is added.
 - Loading flow: `main.ts` adds `body.is-ready` after `load` (min 900 ms), CSS fades the loader out and the page in. Reuse that class instead of adding new state flags.
 - Theme: `data-theme` on `<html>` (`light` / `dark`), set by `main.ts` from `localStorage`, falling back to the OS preference. Dark palette is the `[data-theme="dark"]` variable block; add new theme-dependent values there rather than in a separate rule.
+- Responsive: sizes use `clamp()` / `min()` / `max()` and the `minmax(min(200px, 100%), 1fr)` grid idiom so nothing overflows down to 320px. Hover effects sit behind `@media (hover: hover)`. Test at 320, 768, 1440 widths and in phone landscape.
 
 ## Gotchas
 
