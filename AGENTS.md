@@ -4,8 +4,8 @@ Personal portfolio site. Plain HTML + CSS + TypeScript, no framework, no bundler
 
 ## Layout
 
-- `main.html` — markup. Loading overlay (`#loader`) + a centered `.board` card holding the section cards (About, Projects, Contact).
-- `style.css` — all design. Crumpled-paper background is pure CSS gradients + an inline SVG grain data-URI; no image assets.
+- `main.html` — markup. Loading overlay (`#loader`) + a centered `.board` card holding the section cards (About, Projects, Contact). Each card opens an in-page window (`#window-layer`); detail copy lives in `<template id="detail-*">`.
+- `style.css` — all design. Crumpled-paper background is pure CSS gradients + an inline SVG grain data-URI; no image assets. Includes the window chrome and its minimize dock.
 - `main.ts` — behavior source. `main.js` is generated — edit the `.ts`, never the `.js`.
 - `PLAN.md` — design direction. Read it before changing the look.
 - `tsconfig.json` / `package.json` — build config.
@@ -29,6 +29,7 @@ One branch: `main`. Commit and push to `origin/main` after each change. Commit m
 - Loading flow: `main.ts` adds `body.is-ready` after `load` (min 900 ms), CSS fades the loader out and the page in. Reuse that class instead of adding new state flags.
 - Theme: `data-theme` on `<html>` (`light` / `dark`), set by `main.ts` from `localStorage`, falling back to the OS preference. Dark palette is the `[data-theme="dark"]` variable block; add new theme-dependent values there rather than in a separate rule.
 - Responsive: sizes use `clamp()` / `min()` / `max()` and the `minmax(min(200px, 100%), 1fr)` grid idiom so nothing overflows down to 320px. Hover effects sit behind `@media (hover: hover)`. Test at 320, 768, 1440 widths and in phone landscape.
+- Detail windows: one shared window (`#window-layer`), content pulled from `<template id="detail-{key}">` by the card's `data-detail`. To add a section, add a card with a `data-detail` button and a matching template — no JS change. Window state is the `is-open` / `is-min` / `is-max` classes on the layer; focus returns to the triggering card on close.
 
 ## Gotchas
 

@@ -49,20 +49,68 @@
                 <article class="card">
                     <h2 class="card__title">About</h2>
                     <p class="card__text">Who I am, what I build, and how I work.</p>
+                    <button class="card__open" type="button" data-detail="about" aria-label="Open About"
+                        aria-haspopup="dialog"></button>
                 </article>
 
                 <article class="card">
                     <h2 class="card__title">Projects</h2>
                     <p class="card__text">Selected work and experiments.</p>
+                    <button class="card__open" type="button" data-detail="projects" aria-label="Open Projects"
+                        aria-haspopup="dialog"></button>
                 </article>
 
                 <article class="card">
                     <h2 class="card__title">Contact</h2>
                     <p class="card__text">Email and social links.</p>
+                    <button class="card__open" type="button" data-detail="contact" aria-label="Open Contact"
+                        aria-haspopup="dialog"></button>
                 </article>
             </div>
         </section>
     </main>
+
+    <div class="window-layer" id="window-layer" hidden>
+        <div class="window" role="dialog" aria-modal="true" aria-labelledby="window-title">
+            <div class="window__bar">
+                <div class="window__dots">
+                    <button class="window__dot window__dot--close" type="button" data-action="close"
+                        aria-label="Close window"></button>
+                    <button class="window__dot window__dot--min" type="button" data-action="minimize"
+                        aria-label="Minimize window"></button>
+                    <button class="window__dot window__dot--max" type="button" data-action="maximize"
+                        aria-label="Maximize window"></button>
+                </div>
+                <p class="window__title" id="window-title"></p>
+                <span class="window__spacer" aria-hidden="true"></span>
+            </div>
+            <div class="window__body" id="window-body"></div>
+        </div>
+    </div>
+
+    <button class="window-dock" id="window-dock" type="button" hidden>
+        <span class="window-dock__dot" aria-hidden="true"></span>
+        <span id="window-dock-title"></span>
+    </button>
+
+    <template id="detail-about">
+        <p>I'm Aditya — a developer who likes building quiet, useful things: small tools, careful interfaces, and the
+            occasional experiment.</p>
+        <p>This site is a work in progress. The paper look is the point: warm, physical, unhurried.</p>
+    </template>
+
+    <template id="detail-projects">
+        <ul class="detail-list">
+            <li><strong>Portfolio</strong> — this site: HTML, CSS, TypeScript.</li>
+            <li><strong>More to come</strong> — selected work will land here as it ships.</li>
+            <li><strong>Experiments</strong> — small builds, kept around when they teach something.</li>
+        </ul>
+    </template>
+
+    <template id="detail-contact">
+        <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p>GitHub: <a href="https://github.com/PopGuyy" rel="noopener">@PopGuyy</a></p>
+    </template>
 
     <script src="main.js" defer></script>
 </body>
