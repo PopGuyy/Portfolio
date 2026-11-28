@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal portfolio site. Plain HTML + CSS + TypeScript, no framework, no bundler.
+Personal portfolio site. Plain HTML + CSS + TypeScript, no framework, no bundler. One page — no routing.
 
 ## Layout
 
@@ -12,9 +12,14 @@ Personal portfolio site. Plain HTML + CSS + TypeScript, no framework, no bundler
 
 ## Workflow
 
-1. Edit `main.ts` for behavior, `style.css` for design, `main.html` for content.
-2. Run `npm run build` after any `main.ts` change (`npm run watch` while iterating).
-3. Verify by opening `main.html` directly in a browser — no server needed.
+1. `npm install` once after cloning.
+2. Edit `main.ts` for behavior, `style.css` for design, `main.html` for content.
+3. Run `npm run build` after any `main.ts` change (`npm run watch` while iterating).
+4. Verify by opening `main.html` directly in a browser — no server needed.
+
+## Git
+
+One branch: `main`. Commit and push to `origin/main` after each change. Commit messages use a prefix: `feat:`, `style:`, `docs:`, `fix:`.
 
 ## Conventions
 
