@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aditya — Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <noscript>
+        <style>
+            .loader {
+                display: none;
+            }
+
+            .page {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <div class="loader" id="loader" role="status" aria-live="polite">
+        <p class="loader__word">ADITYA</p>
+        <span class="loader__bar" aria-hidden="true"></span>
+    </div>
+
+    <main class="page" id="page">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"
+            aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                aria-hidden="true" focusable="false">
+                <g class="theme-toggle__sun">
+                    <circle cx="12" cy="12" r="4.2" />
+                    <path
+                        d="M12 1.8v2.2M12 20v2.2M1.8 12h2.2M20 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6" />
+                </g>
+                <path class="theme-toggle__moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+        </button>
+
+        <section class="board" aria-label="Portfolio">
+            <header class="board__head">
+                <h1 class="board__name">Aditya</h1>
+                <p class="board__tagline">Portfolio in progress.</p>
+            </header>
+
+            <div class="board__grid">
+                <article class="card">
+                    <h2 class="card__title">About</h2>
+                    <p class="card__text">Who I am, what I build, and how I work.</p>
+                </article>
+
+                <article class="card">
+                    <h2 class="card__title">Projects</h2>
+                    <p class="card__text">Selected work and experiments.</p>
+                </article>
+
+                <article class="card">
+                    <h2 class="card__title">Contact</h2>
+                    <p class="card__text">Email and social links.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js" defer></script>
+</body>
+
+</html>
