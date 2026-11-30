@@ -4,7 +4,7 @@ Personal portfolio site. Plain HTML + CSS + TypeScript, no framework, no bundler
 
 ## Layout
 
-- `main.html` — markup. Loading overlay (`#loader`) + a centered `.board` card holding the section cards (About, Projects, Contact). Each card opens an in-page window (`#window-layer`); detail copy lives in `<template id="detail-*">`.
+- `main.html` — markup. Loading overlay (`#loader`) + a centered `.board` card holding the section cards (About, Projects, Contact, Social). Each card opens an in-page window (`#window-layer`); detail copy lives in `<template id="detail-*">`.
 - `style.css` — all design. Crumpled-paper background is pure CSS gradients + an inline SVG grain data-URI; no image assets. Includes the window chrome and its minimize dock.
 - `main.ts` — behavior source. `main.js` is generated — edit the `.ts`, never the `.js`.
 - `PLAN.md` — design direction. Read it before changing the look.
