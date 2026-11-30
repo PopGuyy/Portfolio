@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "build": "tsc",
-    "watch": "tsc --watch"
+    "watch": "tsc --watch",
+    "test": "node tests/smoke.mjs"
   },
   "devDependencies": {
+    "jsdom": "^29.1.1",
     "typescript": "^5.6.0"
   }
 }

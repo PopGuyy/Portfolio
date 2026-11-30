@@ -29,6 +29,6 @@ Quiet, editorial, physical. The page should look like a sheet of paper on a desk
 
 ## Next
 
-- Replace placeholder card copy with real About / Projects / Contact content.
-- Give cards real destinations once there are pages to link to.
-- Rename `main.html` to `index.html` and deploy when ready.
+- Add a real email address to the Contact window.
+- Fill in LinkedIn and X once those profiles exist.
+- Keep the Projects list in step with what's on GitHub.

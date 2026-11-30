@@ -43,6 +43,7 @@ const start = performance.now();
 function reveal(): void {
   document.body.classList.add("is-ready");
   setTimeout(() => loader?.remove(), 600);
+  openFromHash();
 }
 
 function finish(): void {
@@ -60,16 +61,40 @@ type Win = {
   key: string;
   el: HTMLElement;
   pill: HTMLButtonElement;
-  trigger: HTMLElement;
+  trigger: HTMLElement | null;
   x: number;
   y: number;
 };
 
+const POSITIONS_KEY = "win-positions";
 const windowLayer = document.getElementById("window-layer") as HTMLElement;
 const dockEl = document.getElementById("window-dock") as HTMLElement;
 const windowTemplate = document.getElementById("window-template") as HTMLTemplateElement;
 const openWindows = new Map<string, Win>();
 let zTop = 20;
+
+function isMobile(): boolean {
+  return window.matchMedia("(max-width: 600px)").matches;
+}
+
+function readPositions(): Record<string, { x: number; y: number }> {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(POSITIONS_KEY) ?? "{}");
+    return parsed !== null && typeof parsed === "object" ? (parsed as Record<string, { x: number; y: number }>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function savePosition(key: string, x: number, y: number): void {
+  try {
+    const all = readPositions();
+    all[key] = { x, y };
+    localStorage.setItem(POSITIONS_KEY, JSON.stringify(all));
+  } catch {
+    /* storage unavailable (private mode) */
+  }
+}
 
 function clampPosition(x: number, y: number, width: number): [number, number] {
   const maxX = Math.max(0, window.innerWidth - 80);
@@ -92,26 +117,38 @@ function focusWindow(win: Win): void {
   (win.el.querySelector('[data-action="close"]') as HTMLElement).focus();
 }
 
-function openWindow(trigger: HTMLButtonElement): void {
-  const key = trigger.dataset.detail;
-  if (!key) return;
+function setHash(key: string): void {
+  if (location.hash === `#${key}`) return;
+  try {
+    history.pushState({ winKey: key }, "", `#${key}`);
+  } catch {
+    /* file:// blocks pushState */
+    location.hash = key;
+  }
+}
+
+function openWindow(key: string, trigger: HTMLElement | null = null, fromHash = false): void {
+  if (!/^[a-z-]+$/.test(key)) return;
 
   const existing = openWindows.get(key);
   if (existing) {
     restoreWindow(existing);
     raise(existing);
     focusWindow(existing);
+    if (!fromHash) setHash(key);
     return;
   }
 
   const detail = document.getElementById(`detail-${key}`);
   if (!(detail instanceof HTMLTemplateElement)) return;
 
-  const el = windowTemplate.content.cloneNode(true) as DocumentFragment;
-  const winEl = el.querySelector(".window") as HTMLElement;
+  const source = document.querySelector<HTMLButtonElement>(`[data-detail="${key}"]`);
+  const title = source?.closest(".card")?.querySelector(".card__title")?.textContent ?? key;
+
+  const fragment = windowTemplate.content.cloneNode(true) as DocumentFragment;
+  const winEl = fragment.querySelector(".window") as HTMLElement;
   const titleEl = winEl.querySelector(".window__title") as HTMLElement;
   const bodyEl = winEl.querySelector(".window__body") as HTMLElement;
-  const title = trigger.closest(".card")?.querySelector(".card__title")?.textContent ?? "";
 
   titleEl.textContent = title;
   bodyEl.replaceChildren(detail.content.cloneNode(true));
@@ -132,13 +169,19 @@ function openWindow(trigger: HTMLButtonElement): void {
   windowLayer.append(winEl);
   dockEl.append(pill);
 
-  const offset = openWindows.size * 28;
-  const [x, y] = clampPosition(
-    (window.innerWidth - winEl.offsetWidth) / 2 + offset,
-    (window.innerHeight - winEl.offsetHeight) / 2 + offset,
-    winEl.offsetWidth,
-  );
-  place(win, x, y);
+  if (isMobile()) {
+    place(win, 0, 0);
+  } else {
+    const saved = readPositions()[key];
+    const offset = openWindows.size * 28;
+    const [x, y] = clampPosition(
+      saved ? saved.x : (window.innerWidth - winEl.offsetWidth) / 2 + offset,
+      saved ? saved.y : (window.innerHeight - winEl.offsetHeight) / 2 + offset,
+      winEl.offsetWidth,
+    );
+    place(win, x, y);
+  }
+
   openWindows.set(key, win);
   raise(win);
 
@@ -157,14 +200,27 @@ function openWindow(trigger: HTMLButtonElement): void {
 
   requestAnimationFrame(() => winEl.classList.add("is-open"));
   focusWindow(win);
+  if (!fromHash) setHash(key);
 }
 
-function closeWindow(win: Win): void {
+function closeWindow(win: Win, fromHistory = false): void {
   openWindows.delete(win.key);
   win.el.classList.remove("is-open");
   win.pill.remove();
+  const trigger = win.trigger;
   window.setTimeout(() => win.el.remove(), 250);
-  win.trigger.focus();
+  trigger?.focus();
+  win.trigger = null;
+
+  if (fromHistory || location.hash !== `#${win.key}`) return;
+  const state = history.state as { winKey?: string } | null;
+  try {
+    if (state?.winKey === win.key) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+  } catch {
+    /* file:// blocks history writes */
+    location.hash = "";
+  }
 }
 
 function minimizeWindow(win: Win): void {
@@ -202,7 +258,7 @@ function toggleMaximize(win: Win): void {
 function initDrag(win: Win): void {
   const bar = win.el.querySelector(".window__bar") as HTMLElement;
   bar.addEventListener("pointerdown", (event) => {
-    if (win.el.classList.contains("is-max")) return;
+    if (isMobile() || win.el.classList.contains("is-max")) return;
     if ((event.target as HTMLElement).closest("button")) return;
     event.preventDefault();
     bar.setPointerCapture(event.pointerId);
@@ -214,6 +270,7 @@ function initDrag(win: Win): void {
       place(win, x, y);
     };
     const end = (): void => {
+      savePosition(win.key, win.x, win.y);
       bar.removeEventListener("pointermove", move);
       bar.removeEventListener("pointerup", end);
       bar.removeEventListener("pointercancel", end);
@@ -224,6 +281,22 @@ function initDrag(win: Win): void {
   });
 }
 
+function openFromHash(): void {
+  const key = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (key) openWindow(key, null, true);
+}
+
+window.addEventListener("popstate", () => {
+  const key = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (!key) {
+    [...openWindows.values()].forEach((win) => closeWindow(win, true));
+    return;
+  }
+  openWindow(key, null, true);
+});
+
 document.querySelectorAll<HTMLButtonElement>(".card__open").forEach((button) => {
-  button.addEventListener("click", () => openWindow(button));
+  button.addEventListener("click", () => {
+    if (button.dataset.detail) openWindow(button.dataset.detail, button);
+  });
 });

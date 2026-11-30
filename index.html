@@ -4,7 +4,19 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aditya — Portfolio</title>
+    <title>Aditya Acharya — Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Aditya Acharya — data engineering, DevOps, and small software experiments, laid out like a sheet of paper." />
+    <meta name="theme-color" content="#f2eee4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://popguyy.github.io/Portfolio/" />
+    <meta property="og:title" content="Aditya Acharya — Portfolio" />
+    <meta property="og:description" content="Data engineering, DevOps, and small software experiments." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://popguyy.github.io/Portfolio/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2eee4'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%232b2a27'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="style.css" />
     <noscript>
         <style>
@@ -41,8 +53,8 @@
 
         <section class="board" aria-label="Portfolio">
             <header class="board__head">
-                <h1 class="board__name">Aditya</h1>
-                <p class="board__tagline">Portfolio in progress.</p>
+                <h1 class="board__name">Aditya Acharya</h1>
+                <p class="board__tagline">Data engineering, DevOps, and small experiments.</p>
             </header>
 
             <div class="board__grid">
@@ -100,22 +112,77 @@
     </template>
 
     <template id="detail-about">
-        <p>I'm Aditya — a developer who likes building quiet, useful things: small tools, careful interfaces, and the
-            occasional experiment.</p>
-        <p>This site is a work in progress. The paper look is the point: warm, physical, unhurried.</p>
+        <p>I'm Aditya Prakash Acharya. I work across data engineering, DevOps, and small Java tools — pipelines,
+            infrastructure, and the occasional experiment.</p>
+        <p>Most of the work lives on GitHub. This site is the paper-thin version of it: quiet, plain, and built from
+            scratch with HTML, CSS, and TypeScript.</p>
     </template>
 
     <template id="detail-projects">
-        <ul class="detail-list">
-            <li><strong>Portfolio</strong> — this site: HTML, CSS, TypeScript.</li>
-            <li><strong>More to come</strong> — selected work will land here as it ships.</li>
-            <li><strong>Experiments</strong> — small builds, kept around when they teach something.</li>
+        <ul class="project-list">
+            <li class="project">
+                <a class="project__link" href="https://github.com/PopGuyy/Retail-Analytics" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="project__name">Retail Analytics</span>
+                    <span class="project__desc">End-to-end retail warehouse on Snowflake — Python/Spark ETL, star
+                        schema, SQL analytics.</span>
+                </a>
+                <div class="project__tags"><span class="tag">Snowflake</span><span class="tag">Python</span><span
+                        class="tag">Spark</span></div>
+            </li>
+            <li class="project">
+                <a class="project__link" href="https://github.com/PopGuyy/Devops" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="project__name">AWS Two-Tier Deploy</span>
+                    <span class="project__desc">Terraform and Jenkins CI/CD for a two-tier app on AWS, with Docker and
+                        a private database subnet.</span>
+                </a>
+                <div class="project__tags"><span class="tag">Terraform</span><span class="tag">Jenkins</span><span
+                        class="tag">AWS</span></div>
+            </li>
+            <li class="project">
+                <a class="project__link" href="https://github.com/PopGuyy/Superstore-Project" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="project__name">Superstore SQL</span>
+                    <span class="project__desc">MySQL audit of superstore sales: which categories, regions, and
+                        discounts lose money.</span>
+                </a>
+                <div class="project__tags"><span class="tag">MySQL</span><span class="tag">SQL</span></div>
+            </li>
+            <li class="project">
+                <a class="project__link" href="https://github.com/PopGuyy/Weather_Reports" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="project__name">Weather Reports</span>
+                    <span class="project__desc">JavaFX desktop app pulling live conditions from OpenWeatherMap.</span>
+                </a>
+                <div class="project__tags"><span class="tag">Java</span><span class="tag">JavaFX</span></div>
+            </li>
+            <li class="project">
+                <a class="project__link" href="https://github.com/PopGuyy/weather_ai" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="project__name">Weather AI</span>
+                    <span class="project__desc">Java weather app that asks an LLM to deliver the forecast as a gossip
+                        column.</span>
+                </a>
+                <div class="project__tags"><span class="tag">Java</span><span class="tag">APIs</span></div>
+            </li>
+            <li class="project">
+                <a class="project__link" href="https://github.com/PopGuyy/Portfolio" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="project__name">Portfolio</span>
+                    <span class="project__desc">This site — paper texture, floating windows, and a theme toggle in
+                        plain HTML, CSS, and TypeScript.</span>
+                </a>
+                <div class="project__tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                        class="tag">TypeScript</span></div>
+            </li>
         </ul>
     </template>
 
     <template id="detail-contact">
-        <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
-        <p>GitHub: <a href="https://github.com/PopGuyy" target="_blank" rel="noopener noreferrer">@PopGuyy</a></p>
+        <p>The fastest way to reach me is on GitHub.</p>
+        <p><a href="https://github.com/PopGuyy" target="_blank" rel="noopener noreferrer">github.com/PopGuyy</a></p>
+        <p>Email — coming soon.</p>
     </template>
 
     <template id="detail-social">

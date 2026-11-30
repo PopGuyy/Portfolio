@@ -36,6 +36,7 @@ const start = performance.now();
 function reveal() {
     document.body.classList.add("is-ready");
     setTimeout(() => loader?.remove(), 600);
+    openFromHash();
 }
 function finish() {
     const remaining = Math.max(0, MIN_LOAD_MS - (performance.now() - start));
@@ -47,11 +48,34 @@ if (document.readyState === "complete") {
 else {
     window.addEventListener("load", finish, { once: true });
 }
+const POSITIONS_KEY = "win-positions";
 const windowLayer = document.getElementById("window-layer");
 const dockEl = document.getElementById("window-dock");
 const windowTemplate = document.getElementById("window-template");
 const openWindows = new Map();
 let zTop = 20;
+function isMobile() {
+    return window.matchMedia("(max-width: 600px)").matches;
+}
+function readPositions() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(POSITIONS_KEY) ?? "{}");
+        return parsed !== null && typeof parsed === "object" ? parsed : {};
+    }
+    catch {
+        return {};
+    }
+}
+function savePosition(key, x, y) {
+    try {
+        const all = readPositions();
+        all[key] = { x, y };
+        localStorage.setItem(POSITIONS_KEY, JSON.stringify(all));
+    }
+    catch {
+        /* storage unavailable (private mode) */
+    }
+}
 function clampPosition(x, y, width) {
     const maxX = Math.max(0, window.innerWidth - 80);
     const maxY = Math.max(0, window.innerHeight - 56);
@@ -69,25 +93,38 @@ function raise(win) {
 function focusWindow(win) {
     win.el.querySelector('[data-action="close"]').focus();
 }
-function openWindow(trigger) {
-    const key = trigger.dataset.detail;
-    if (!key)
+function setHash(key) {
+    if (location.hash === `#${key}`)
+        return;
+    try {
+        history.pushState({ winKey: key }, "", `#${key}`);
+    }
+    catch {
+        /* file:// blocks pushState */
+        location.hash = key;
+    }
+}
+function openWindow(key, trigger = null, fromHash = false) {
+    if (!/^[a-z-]+$/.test(key))
         return;
     const existing = openWindows.get(key);
     if (existing) {
         restoreWindow(existing);
         raise(existing);
         focusWindow(existing);
+        if (!fromHash)
+            setHash(key);
         return;
     }
     const detail = document.getElementById(`detail-${key}`);
     if (!(detail instanceof HTMLTemplateElement))
         return;
-    const el = windowTemplate.content.cloneNode(true);
-    const winEl = el.querySelector(".window");
+    const source = document.querySelector(`[data-detail="${key}"]`);
+    const title = source?.closest(".card")?.querySelector(".card__title")?.textContent ?? key;
+    const fragment = windowTemplate.content.cloneNode(true);
+    const winEl = fragment.querySelector(".window");
     const titleEl = winEl.querySelector(".window__title");
     const bodyEl = winEl.querySelector(".window__body");
-    const title = trigger.closest(".card")?.querySelector(".card__title")?.textContent ?? "";
     titleEl.textContent = title;
     bodyEl.replaceChildren(detail.content.cloneNode(true));
     winEl.setAttribute("aria-label", title);
@@ -104,9 +141,15 @@ function openWindow(trigger) {
     const win = { key, el: winEl, pill, trigger, x: 0, y: 0 };
     windowLayer.append(winEl);
     dockEl.append(pill);
-    const offset = openWindows.size * 28;
-    const [x, y] = clampPosition((window.innerWidth - winEl.offsetWidth) / 2 + offset, (window.innerHeight - winEl.offsetHeight) / 2 + offset, winEl.offsetWidth);
-    place(win, x, y);
+    if (isMobile()) {
+        place(win, 0, 0);
+    }
+    else {
+        const saved = readPositions()[key];
+        const offset = openWindows.size * 28;
+        const [x, y] = clampPosition(saved ? saved.x : (window.innerWidth - winEl.offsetWidth) / 2 + offset, saved ? saved.y : (window.innerHeight - winEl.offsetHeight) / 2 + offset, winEl.offsetWidth);
+        place(win, x, y);
+    }
     openWindows.set(key, win);
     raise(win);
     winEl.addEventListener("pointerdown", () => raise(win));
@@ -127,13 +170,30 @@ function openWindow(trigger) {
     initDrag(win);
     requestAnimationFrame(() => winEl.classList.add("is-open"));
     focusWindow(win);
+    if (!fromHash)
+        setHash(key);
 }
-function closeWindow(win) {
+function closeWindow(win, fromHistory = false) {
     openWindows.delete(win.key);
     win.el.classList.remove("is-open");
     win.pill.remove();
+    const trigger = win.trigger;
     window.setTimeout(() => win.el.remove(), 250);
-    win.trigger.focus();
+    trigger?.focus();
+    win.trigger = null;
+    if (fromHistory || location.hash !== `#${win.key}`)
+        return;
+    const state = history.state;
+    try {
+        if (state?.winKey === win.key)
+            history.back();
+        else
+            history.replaceState(null, "", location.pathname + location.search);
+    }
+    catch {
+        /* file:// blocks history writes */
+        location.hash = "";
+    }
 }
 function minimizeWindow(win) {
     win.el.classList.remove("is-open");
@@ -168,7 +228,7 @@ function toggleMaximize(win) {
 function initDrag(win) {
     const bar = win.el.querySelector(".window__bar");
     bar.addEventListener("pointerdown", (event) => {
-        if (win.el.classList.contains("is-max"))
+        if (isMobile() || win.el.classList.contains("is-max"))
             return;
         if (event.target.closest("button"))
             return;
@@ -181,6 +241,7 @@ function initDrag(win) {
             place(win, x, y);
         };
         const end = () => {
+            savePosition(win.key, win.x, win.y);
             bar.removeEventListener("pointermove", move);
             bar.removeEventListener("pointerup", end);
             bar.removeEventListener("pointercancel", end);
@@ -190,6 +251,22 @@ function initDrag(win) {
         bar.addEventListener("pointercancel", end);
     });
 }
+function openFromHash() {
+    const key = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (key)
+        openWindow(key, null, true);
+}
+window.addEventListener("popstate", () => {
+    const key = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!key) {
+        [...openWindows.values()].forEach((win) => closeWindow(win, true));
+        return;
+    }
+    openWindow(key, null, true);
+});
 document.querySelectorAll(".card__open").forEach((button) => {
-    button.addEventListener("click", () => openWindow(button));
+    button.addEventListener("click", () => {
+        if (button.dataset.detail)
+            openWindow(button.dataset.detail, button);
+    });
 });
