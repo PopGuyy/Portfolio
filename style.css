@@ -464,6 +464,51 @@ body.is-ready .page {
   font-weight: 600;
 }
 
+.social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.social-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+a.social-list__item:hover {
+  background: var(--card-hover);
+}
+
+a.social-list__item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.social-list__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.social-list__name {
+  font-weight: 600;
+}
+
+.social-list__meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .window-dock {
   position: fixed;
   left: 50%;
