@@ -29,10 +29,11 @@ One branch: `main`. Commit and push to `origin/main` after each change. Commit m
 - Loading flow: `main.ts` adds `body.is-ready` after `load` (min 900 ms), CSS fades the loader out and the page in. Reuse that class instead of adding new state flags.
 - Theme: `data-theme` on `<html>` (`light` / `dark`), set by `main.ts` from `localStorage`, falling back to the OS preference. Dark palette is the `[data-theme="dark"]` variable block; add new theme-dependent values there rather than in a separate rule.
 - Responsive: sizes use `clamp()` / `min()` / `max()` and the `minmax(min(200px, 100%), 1fr)` grid idiom so nothing overflows down to 320px. Hover effects sit behind `@media (hover: hover)`. Test at 320, 768, 1440 widths and in phone landscape.
-- Detail windows: one shared window (`#window-layer`), content pulled from `<template id="detail-{key}">` by the card's `data-detail`. To add a section, add a card with a `data-detail` button and a matching template — no JS change. Window state is the `is-open` / `is-min` / `is-max` classes on the layer; focus returns to the triggering card on close.
+- Detail windows: one window per section, cloned from `#window-template` into `#window-layer`, content from `<template id="detail-{key}">` by the card's `data-detail`. To add a section, add a card with a `data-detail` button and a matching template — no JS change. Windows float above the page (no backdrop, page stays usable), can be dragged by the title bar, and several can be open at once. State lives as `is-open` / `is-min` / `is-max` classes on each `.window`; minimized windows appear as pills in `#window-dock`. Positions are inline `left`/`top` px, clamped to the viewport.
 
 ## Gotchas
 
 - `main.js` must exist in the repo or the page breaks. Rebuild before committing TS changes.
 - Rename `main.html` to `index.html` before deploying to static hosting; the current name is local-only.
 - The paper texture is decorative layers in `style.css` — tune crease density there if it looks busy on large screens.
+- Detail windows are square (`aspect-ratio: 1`). If you change the width, keep the `min(…, 100vw - 2rem, 100vh - 2rem)` cap so they still fit short screens.

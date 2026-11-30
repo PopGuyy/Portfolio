@@ -70,8 +70,12 @@
         </section>
     </main>
 
-    <div class="window-layer" id="window-layer" hidden>
-        <div class="window" role="dialog" aria-modal="true" aria-labelledby="window-title">
+    <div class="window-layer" id="window-layer"></div>
+
+    <div class="window-dock" id="window-dock" aria-label="Minimized windows"></div>
+
+    <template id="window-template">
+        <div class="window" role="dialog">
             <div class="window__bar">
                 <div class="window__dots">
                     <button class="window__dot window__dot--close" type="button" data-action="close"
@@ -81,17 +85,12 @@
                     <button class="window__dot window__dot--max" type="button" data-action="maximize"
                         aria-label="Maximize window"></button>
                 </div>
-                <p class="window__title" id="window-title"></p>
+                <p class="window__title"></p>
                 <span class="window__spacer" aria-hidden="true"></span>
             </div>
-            <div class="window__body" id="window-body"></div>
+            <div class="window__body"></div>
         </div>
-    </div>
-
-    <button class="window-dock" id="window-dock" type="button" hidden>
-        <span class="window-dock__dot" aria-hidden="true"></span>
-        <span id="window-dock-title"></span>
-    </button>
+    </template>
 
     <template id="detail-about">
         <p>I'm Aditya — a developer who likes building quiet, useful things: small tools, careful interfaces, and the

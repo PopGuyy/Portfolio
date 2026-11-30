@@ -10,7 +10,7 @@ Quiet, editorial, physical. The page should look like a sheet of paper on a desk
 
 1. **Loading page** — crumpled paper background, small `ADITYA` wordmark, thin sweeping progress bar. Holds for a 900 ms minimum, then fades out.
 2. **Landing board** — one large paper card, centered, holding the section cards.
-3. **Section cards** — About, Projects, Contact, as nested cards inside the board. One column on phones, two on tablets, three on desktop. Clicking a card opens its details in a window.
+3. **Section cards** — About, Projects, Contact, as nested cards inside the board. One column on phones, two on tablets, three on desktop. Clicking a card opens its details in a square floating window; several can stay open, and windows drag by their title bar.
 4. **Theme toggle** — fixed top-left, animated sun/moon, light and dark, remembered per visitor.
 
 ## Visual language
